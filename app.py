@@ -18,12 +18,12 @@ st.warning(
 )
 
 @st.cache_resource
-def load_model(path: str = "app/model.joblib"):
+def load_model(path: str = "model.joblib"):
     return joblib.load(path)
 try:
     model = load_model()
 except Exception as exc:
-    st.error(f"Failed to load model from `app/model.joblib`: {exc}")
+    st.error(f"Failed to load model from `model.joblib`: {exc}")
     st.stop()
 
 st.subheader("Input Features")
